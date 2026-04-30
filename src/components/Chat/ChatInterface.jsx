@@ -4,7 +4,7 @@ import './ChatInterface.css';
 
 export default function ChatInterface({ userName = 'there' }) {
   const [messages, setMessages] = useState([
-    { id: 1, text: `Hello ${userName}! I'm MedGuard, your health assistant. I can help with symptoms, lifestyle questions, and next-step guidance.`, sender: 'ai' }
+    { id: 1, text: `Hello ${userName}! I'm your Mental Health AI. I'm here to listen, provide coping strategies, and support your emotional well-being.`, sender: 'ai' }
   ]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -30,16 +30,16 @@ export default function ChatInterface({ userName = 'there' }) {
     // Mock AI response with basic triage behavior.
     setTimeout(() => {
       const normalizedInput = input.toLowerCase();
-      let aiResponse = "Thanks for sharing. Can you tell me how long this has been happening and whether symptoms are improving or getting worse?";
+      let aiResponse = "I'm hearing that things are feeling heavy right now. Can you tell me a little more about how long you've been feeling this way?";
 
-      if (normalizedInput.includes('chest pain') || normalizedInput.includes('faint') || normalizedInput.includes('blood')) {
-        aiResponse = 'Your message includes potential emergency signs. Please seek immediate medical care or contact local emergency services now.';
-      } else if (normalizedInput.includes('headache')) {
-        aiResponse = 'Headaches are often linked to stress, dehydration, poor sleep, or eye strain. Try water, rest, and reduced screen exposure; if severe, sudden, or persistent beyond 24-48 hours, consult a clinician promptly.';
-      } else if (normalizedInput.includes('sleep')) {
-        aiResponse = 'For better sleep, keep a fixed bedtime, avoid caffeine after late afternoon, and reduce screen exposure 60 minutes before bed. If poor sleep lasts more than 2 weeks, consider speaking with a healthcare professional.';
-      } else if (normalizedInput.includes('fever')) {
-        aiResponse = 'For fever, stay hydrated, rest, and track temperature every few hours. If fever is high, lasts more than 3 days, or is paired with breathing difficulty, seek medical care.';
+      if (normalizedInput.includes('suicide') || normalizedInput.includes('harm') || normalizedInput.includes('kill') || normalizedInput.includes('end it')) {
+        aiResponse = 'I am really sorry you are in so much pain. Your life is valuable, and there is support available right now. Please call or text 988 immediately to connect with someone who can help, or go to the nearest emergency room.';
+      } else if (normalizedInput.includes('panic') || normalizedInput.includes('anxious') || normalizedInput.includes('anxiety')) {
+        aiResponse = 'It sounds like you are experiencing a lot of anxiety or possibly a panic attack. Let\'s try a grounding exercise: Take a slow, deep breath in through your nose for 4 seconds, hold it for 4 seconds, and exhale slowly for 6 seconds. Try repeating this a few times. How are you feeling now?';
+      } else if (normalizedInput.includes('sleep') || normalizedInput.includes('insomnia')) {
+        aiResponse = 'Struggling with sleep can really impact your mental health. Try establishing a calming wind-down routine, reducing screen time an hour before bed, and keeping your room cool and dark. If your mind is racing, try writing your thoughts down before trying to sleep.';
+      } else if (normalizedInput.includes('depressed') || normalizedInput.includes('sad') || normalizedInput.includes('hopeless')) {
+        aiResponse = 'I\'m so sorry you\'re feeling this way. It takes courage to share that. Remember that depression is treatable, and you don\'t have to go through this alone. Reaching out to a mental health professional or a trusted loved one can make a big difference. Would you like some tips on small steps you can take today?';
       }
 
       setMessages(prev => [...prev, { id: Date.now() + 1, text: aiResponse, sender: 'ai' }]);
@@ -55,7 +55,7 @@ export default function ChatInterface({ userName = 'there' }) {
             <Bot size={24} className="text-white" />
           </div>
           <div>
-            <h3>MedGuard Assistant</h3>
+            <h3>Mental Health AI</h3>
             <span className="ai-status">Online • Ready to help</span>
           </div>
         </div>
@@ -77,7 +77,7 @@ export default function ChatInterface({ userName = 'there' }) {
           <div className="message-wrapper ai">
             <div className="message-bubble typing">
               <Loader2 size={16} className="spin-icon text-primary" />
-              <span>MedGuard is typing...</span>
+              <span>Mental Health AI is typing...</span>
             </div>
           </div>
         )}
@@ -88,7 +88,7 @@ export default function ChatInterface({ userName = 'there' }) {
         <form onSubmit={handleSend} className="chat-form">
            <input 
              type="text" 
-             placeholder="Type your health question or symptoms here..."
+             placeholder="Share what's on your mind or how you're feeling..."
              value={input}
              onChange={(e) => setInput(e.target.value)}
              className="chat-input"
@@ -100,7 +100,7 @@ export default function ChatInterface({ userName = 'there' }) {
            </button>
         </form>
         <p className="chat-disclaimer">
-          MedGuard is an AI tool for general advice, not a doctor. In an emergency, please call local emergency services immediately.
+          Mental Health AI is a supportive tool, not a replacement for professional therapy or medical advice. If you're in crisis, please contact local emergency services or call 988 immediately.
         </p>
       </div>
     </div>

@@ -15,26 +15,26 @@ export default function SymptomChecker({ userName = 'User' }) {
     // Simulate AI analysis delay with simple risk categorization.
     setTimeout(() => {
       const normalized = symptomInput.toLowerCase();
-      const isHighUrgency = ['chest pain', 'difficulty breathing', 'fainting', 'seizure'].some((term) =>
+      const isHighUrgency = ['suicide', 'harm', 'end it', 'kill myself'].some((term) =>
         normalized.includes(term),
       );
 
       setAnalyzing(false);
       setResult({
         condition: isHighUrgency
-          ? 'Potential serious condition requiring urgent evaluation'
-          : 'Mild Viral Infection / Common Cold',
+          ? 'Potential crisis requiring immediate support'
+          : 'Emotional Distress / General Anxiety',
         urgency: isHighUrgency ? 'high' : 'low',
         advice: isHighUrgency
           ? [
-              'Seek urgent medical care right away.',
-              'Do not drive yourself if you are dizzy or unstable.',
-              'Carry your medication/allergy list if available.',
+              'Please reach out for help immediately. Call or text 988.',
+              'Go to the nearest emergency room if you feel you cannot stay safe.',
+              'Reach out to a trusted family member or friend to be with you.',
             ]
           : [
-              'Rest and get plenty of sleep.',
-              'Stay hydrated by drinking water or clear fluids.',
-              'If symptoms worsen or persist for over a week, consult a physician.',
+              'Practice deep breathing or mindfulness exercises.',
+              'Take a break and try to engage in a relaxing activity.',
+              'If these feelings persist, consider speaking with a mental health professional.',
             ],
       });
     }, 2000);
@@ -45,20 +45,20 @@ export default function SymptomChecker({ userName = 'User' }) {
       <div className="checker-header glass-panel">
         <div className="checker-title">
           <Search className="checker-icon text-primary" size={28} />
-          <h2>AI Symptom Checker</h2>
+          <h2>Emotional Assessment</h2>
         </div>
-        <p>Describe what you are feeling, {userName}. MedGuard will provide general guidance and suggest urgency level.</p>
+        <p>Describe what you are feeling, {userName}. Our AI will provide coping strategies and suggest an urgency level.</p>
         
         <form className="symptom-form" onSubmit={handleAnalyze}>
           <textarea
             value={symptomInput}
             onChange={(e) => setSymptomInput(e.target.value)}
-            placeholder="e.g., I have a mild headache, a sore throat, and have been feeling fatigued since yesterday morning."
+            placeholder="e.g., I've been feeling overwhelmed, anxious, and finding it hard to sleep lately."
             className="symptom-textarea"
             rows="4"
           />
           <button type="submit" className="btn btn-primary" disabled={analyzing || !symptomInput.trim()}>
-            {analyzing ? 'Analyzing Symptoms...' : 'Analyze Symptoms'}
+            {analyzing ? 'Analyzing Input...' : 'Analyze Feelings'}
           </button>
         </form>
       </div>
@@ -89,7 +89,7 @@ export default function SymptomChecker({ userName = 'User' }) {
           
           <div className="medical-disclaimer">
             <Info size={16} />
-            <span><strong>Disclaimer:</strong> This tool is for informational purposes only and does not constitute medical advice. Please consult a healthcare professional for an accurate diagnosis.</span>
+            <span><strong>Disclaimer:</strong> This tool is for informational purposes only and does not constitute medical or psychiatric advice. Please consult a qualified mental health professional for an accurate diagnosis.</span>
           </div>
         </div>
       )}

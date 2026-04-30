@@ -1,9 +1,9 @@
-# MedGuard
+# Mental Health AI
 
-MedGuard is a health-focused React app with:
-- a personal dashboard,
-- an AI-style health assistant chat,
-- and a symptom checker with basic urgency guidance.
+Mental Health AI is a supportive React app with:
+- a personal dashboard for emotional check-ins,
+- an AI-style mental health assistant chat,
+- and an emotional assessment tool with basic urgency guidance.
 
 ## User-Friendly Local Setup
 
@@ -37,4 +37,4 @@ These values can be customized in `.env`:
 - `npm run build` - build production bundle
 - `npm run preview` - preview production build
 - `npm run lint` - run ESLint
-# MedGaurd
+# Mental Health AI

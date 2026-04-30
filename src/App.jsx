@@ -6,12 +6,12 @@ import ChatInterface from './components/Chat/ChatInterface';
 import SymptomChecker from './components/Symptoms/SymptomChecker';
 
 const APP_CONFIG = {
-  appName: import.meta.env.VITE_APP_NAME || 'MedGuard',
+  appName: import.meta.env.VITE_APP_NAME || 'Mental Health AI',
   defaultUserName: import.meta.env.VITE_DEFAULT_USER_NAME || 'Guest User',
-  supportPhone: import.meta.env.VITE_SUPPORT_PHONE || '112',
+  supportPhone: import.meta.env.VITE_SUPPORT_PHONE || '988 (Crisis Lifeline)',
 };
 
-const LOCAL_STORAGE_KEY = 'medguard:user-settings';
+const LOCAL_STORAGE_KEY = 'mentalhealth:user-settings';
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -33,8 +33,8 @@ function App() {
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: Activity },
-    { id: 'chat', label: 'MedGuard AI', icon: MessageSquare },
-    { id: 'symptoms', label: 'Symptom Checker', icon: ClipboardList },
+    { id: 'chat', label: 'Mental Health AI', icon: MessageSquare },
+    { id: 'symptoms', label: 'Emotional Check-in', icon: ClipboardList },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
@@ -52,7 +52,7 @@ function App() {
       <aside className={`sidebar glass-panel ${isSidebarOpen ? 'open' : 'closed'}`}>
         <div className="sidebar-header">
           <div className="logo">
-            <div className="logo-icon">MG</div>
+            <div className="logo-icon">MH</div>
             {isSidebarOpen && <h2 className="gradient-text">{APP_CONFIG.appName}</h2>}
           </div>
           <button className="toggle-btn" onClick={() => setIsSidebarOpen(!isSidebarOpen)}>
@@ -132,15 +132,15 @@ function App() {
                   </select>
                 </label>
                 <label>
-                  Primary Health Goal
+                  Primary Focus
                   <select
                     value={profile.careGoal}
                     onChange={(e) => handleProfileChange('careGoal', e.target.value)}
                   >
-                    <option>General Wellness</option>
-                    <option>Sleep Improvement</option>
-                    <option>Stress Management</option>
-                    <option>Fitness Progress</option>
+                    <option>General Mental Wellness</option>
+                    <option>Anxiety Management</option>
+                    <option>Stress Reduction</option>
+                    <option>Better Sleep & Routine</option>
                   </select>
                 </label>
               </div>

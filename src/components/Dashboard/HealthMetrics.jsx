@@ -2,20 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 import { Heart, Moon, ActivitySquare, Flame, Stethoscope, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import './HealthMetrics.css';
 
-const DASHBOARD_METRICS_KEY = 'medguard:dashboard-metrics';
+const DASHBOARD_METRICS_KEY = 'mentalhealth:dashboard-metrics';
 
 const metricDefinitions = [
-  { id: 'heartRate', title: 'Heart Rate', unit: 'bpm', icon: Heart, color: '#ef4444' },
+  { id: 'moodLevel', title: 'Mood Level', unit: '/ 10', icon: Heart, color: '#ef4444' },
   { id: 'sleepHours', title: 'Sleep', unit: 'hours', icon: Moon, color: '#8b5cf6' },
-  { id: 'steps', title: 'Steps', unit: 'steps', icon: ActivitySquare, color: '#10b981' },
-  { id: 'calories', title: 'Calories', unit: 'kcal', icon: Flame, color: '#f59e0b' },
+  { id: 'stressLevel', title: 'Stress Level', unit: '/ 10', icon: AlertTriangle, color: '#f59e0b' },
+  { id: 'mindfulness', title: 'Mindfulness', unit: 'min', icon: Flame, color: '#10b981' },
 ];
 
 const defaultMetricValues = {
-  heartRate: '72',
+  moodLevel: '7',
   sleepHours: '7.2',
-  steps: '8432',
-  calories: '1850',
+  stressLevel: '4',
+  mindfulness: '15',
 };
 
 export default function HealthMetrics({ userName = 'Guest User' }) {
@@ -29,10 +29,10 @@ export default function HealthMetrics({ userName = 'Guest User' }) {
     return defaultMetricValues;
   });
   const [inputData, setInputData] = useState({
-    age: '',
-    temperature: '',
+    energy: '',
+    anxietyLevel: '',
     durationDays: '',
-    symptoms: '',
+    feelings: '',
   });
   const [assessment, setAssessment] = useState(null);
 
@@ -51,25 +51,25 @@ export default function HealthMetrics({ userName = 'Guest User' }) {
 
   const insights = useMemo(() => {
     const sleep = Number(metricValues.sleepHours || 0);
-    const steps = Number(metricValues.steps || 0);
-    const heartRate = Number(metricValues.heartRate || 0);
+    const mood = Number(metricValues.moodLevel || 0);
+    const stress = Number(metricValues.stressLevel || 0);
 
     const generatedInsights = [];
 
     generatedInsights.push(
       sleep >= 7
-        ? { type: 'healthy', message: 'Sleep target is on track. Keep your bedtime consistent.' }
-        : { type: 'warning', message: 'Sleep is below 7 hours. Try a fixed sleep routine tonight.' },
+        ? { type: 'healthy', message: 'Sleep target is on track. Good rest supports emotional balance.' }
+        : { type: 'warning', message: 'Sleep is below 7 hours. Lack of sleep can increase anxiety and affect mood.' },
     );
     generatedInsights.push(
-      steps >= 10000
-        ? { type: 'healthy', message: 'Great activity level. You reached your daily steps goal.' }
-        : { type: 'warning', message: 'Steps are below 10k. Add a short evening walk if possible.' },
+      mood >= 7
+        ? { type: 'healthy', message: 'Your mood is holding up well today. Keep doing what brings you joy!' }
+        : { type: 'warning', message: 'It seems you are feeling a bit low. Consider reaching out to a friend or taking a break.' },
     );
     generatedInsights.push(
-      heartRate > 100
-        ? { type: 'warning', message: 'Resting heart rate seems elevated. Recheck after 10 minutes rest.' }
-        : { type: 'healthy', message: 'Heart rate appears within a typical resting range.' },
+      stress > 6
+        ? { type: 'warning', message: 'Stress levels seem high. Try taking a 5-minute mindfulness or breathing break.' }
+        : { type: 'healthy', message: 'Stress levels are currently manageable. Good job maintaining balance.' },
     );
 
     return generatedInsights;
@@ -81,40 +81,41 @@ export default function HealthMetrics({ userName = 'Guest User' }) {
 
   const analyzeHealthData = (event) => {
     event.preventDefault();
-    const symptoms = inputData.symptoms.toLowerCase();
-    const temp = Number(inputData.temperature || 0);
+    const feelings = inputData.feelings.toLowerCase();
+    const anxiety = Number(inputData.anxietyLevel || 0);
     const days = Number(inputData.durationDays || 0);
 
     let urgency = 'low';
-    let possibleCondition = 'Mild viral illness or fatigue-related symptoms';
+    let possibleCondition = 'General stress or mild anxiety';
     let carePlan = [
-      'Hydrate well and rest for 24-48 hours.',
-      'Track symptoms twice daily.',
-      'Consult a clinician if symptoms persist or worsen.',
+      'Take time for self-care and relaxation today.',
+      'Consider journaling your thoughts to process them.',
+      'If feelings persist or worsen, consider speaking with a therapist.',
     ];
 
-    if (symptoms.includes('chest pain') || symptoms.includes('breathing') || symptoms.includes('faint')) {
+    if (feelings.includes('suicide') || feelings.includes('harm') || feelings.includes('end it')) {
       urgency = 'high';
-      possibleCondition = 'Potential cardiac or respiratory emergency';
+      possibleCondition = 'Mental health crisis / High distress';
       carePlan = [
-        'Seek emergency medical care immediately.',
-        'Do not self-medicate for severe chest pain or breathing issues.',
-        'Keep emergency contacts informed.',
+        'Please reach out for immediate help. Call or text 988.',
+        'Do not stay alone if you are feeling unsafe.',
+        'Contact a trusted friend, family member, or go to the emergency room.',
       ];
-    } else if (temp >= 38.5 || symptoms.includes('fever')) {
-      urgency = days >= 3 ? 'medium' : 'low';
-      possibleCondition = 'Viral fever or upper respiratory infection';
+    } else if (anxiety >= 8 || feelings.includes('panic')) {
+      urgency = days >= 3 ? 'medium' : 'medium';
+      possibleCondition = 'Elevated anxiety or panic symptoms';
       carePlan = [
-        'Increase fluids and rest.',
-        'Use fever monitoring every 4-6 hours.',
-        'If high fever lasts over 3 days, consult a doctor.',
+        'Practice deep breathing (e.g., box breathing: 4s in, 4s hold, 4s out, 4s hold).',
+        'Step away from overwhelming environments if possible.',
+        'If panic attacks become frequent, consult a healthcare provider.',
       ];
-    } else if (symptoms.includes('headache') && symptoms.includes('stress')) {
-      possibleCondition = 'Tension headache';
+    } else if (feelings.includes('depress') || feelings.includes('sad') || feelings.includes('hopeless')) {
+      urgency = days >= 14 ? 'medium' : 'low';
+      possibleCondition = 'Depressive feelings or low mood';
       carePlan = [
-        'Reduce screen time and take hydration breaks.',
-        'Use relaxation techniques and regular sleep timing.',
-        'Seek medical advice if headache is severe or recurrent.',
+        'Acknowledge your feelings without judgment.',
+        'Try to accomplish one small task today, even just getting out of bed.',
+        'If this lasts more than two weeks, reaching out to a professional is highly recommended.',
       ];
     }
 
@@ -189,40 +190,42 @@ export default function HealthMetrics({ userName = 'Guest User' }) {
 
       <div className="diagnosis-panel glass-panel fade-in" style={{ animationDelay: '0.5s' }}>
         <div className="diagnosis-title">
-          <Stethoscope size={20} />
-          <h3>Health Data Check</h3>
+          <Heart size={20} />
+          <h3>Emotional Check-in</h3>
         </div>
         <p className="diagnosis-helper">
-          {userName}, enter your health details to get possible condition insights and suggested next steps.
+          {userName}, share how you're feeling to receive personalized coping strategies and guidance.
         </p>
 
         <form className="diagnosis-form" onSubmit={analyzeHealthData}>
           <input
             type="number"
             min="1"
-            placeholder="Age"
-            value={inputData.age}
-            onChange={(e) => setInputData((prev) => ({ ...prev, age: e.target.value }))}
+            max="10"
+            placeholder="Energy Level (1-10)"
+            value={inputData.energy}
+            onChange={(e) => setInputData((prev) => ({ ...prev, energy: e.target.value }))}
           />
           <input
             type="number"
-            step="0.1"
-            placeholder="Temperature (C)"
-            value={inputData.temperature}
-            onChange={(e) => setInputData((prev) => ({ ...prev, temperature: e.target.value }))}
+            min="1"
+            max="10"
+            placeholder="Anxiety Level (1-10)"
+            value={inputData.anxietyLevel}
+            onChange={(e) => setInputData((prev) => ({ ...prev, anxietyLevel: e.target.value }))}
           />
           <input
             type="number"
             min="0"
-            placeholder="Symptoms duration (days)"
+            placeholder="How long have you felt this way (days)"
             value={inputData.durationDays}
             onChange={(e) => setInputData((prev) => ({ ...prev, durationDays: e.target.value }))}
           />
           <textarea
             rows="3"
-            placeholder="Describe symptoms (e.g., fever, headache, cough, chest pain)"
-            value={inputData.symptoms}
-            onChange={(e) => setInputData((prev) => ({ ...prev, symptoms: e.target.value }))}
+            placeholder="Describe your thoughts and feelings (e.g., overwhelmed, sad, anxious)"
+            value={inputData.feelings}
+            onChange={(e) => setInputData((prev) => ({ ...prev, feelings: e.target.value }))}
             required
           />
           <button className="btn btn-primary" type="submit">
@@ -245,7 +248,7 @@ export default function HealthMetrics({ userName = 'Guest User' }) {
               ))}
             </ul>
             <p className="diagnosis-disclaimer">
-              This is informational guidance only, not a confirmed diagnosis or medical prescription.
+              This is informational guidance only, not a psychiatric diagnosis or medical advice.
             </p>
           </div>
         )}
