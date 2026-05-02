@@ -30,7 +30,17 @@ export default function ChatInterface({ userName = 'there' }) {
     // Mock AI response with basic triage behavior.
     setTimeout(() => {
       const normalizedInput = input.toLowerCase();
-      let aiResponse = "I'm hearing that things are feeling heavy right now. Can you tell me a little more about how long you've been feeling this way?";
+      
+      const fallbackResponses = [
+        "I'm hearing that things are feeling heavy right now. Can you tell me a little more about how long you've been feeling this way?",
+        "Thank you for sharing that with me. How is this affecting your daily life?",
+        "It sounds like you're going through a lot. What kind of support do you feel you need right now?",
+        "I'm here for you. Could you elaborate a bit more on what you're experiencing?",
+        "That must be really difficult to navigate. What have you tried so far to cope with this?",
+        "I hear you. Sometimes just talking about it can be a good first step. What else is on your mind?"
+      ];
+
+      let aiResponse = fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
 
       if (normalizedInput.includes('suicide') || normalizedInput.includes('harm') || normalizedInput.includes('kill') || normalizedInput.includes('end it')) {
         aiResponse = 'I am really sorry you are in so much pain. Your life is valuable, and there is support available right now. Please call or text 988 immediately to connect with someone who can help, or go to the nearest emergency room.';
